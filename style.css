@@ -1,0 +1,627 @@
+/* ===== Warm Pastel Palette Matched to Team 1 Illustrations =====
+   Sage Green, Soft Coral Orange, Slate Navy Blue, Golden Yellow, Creamy Off-White
+=================================================================== */
+:root {
+  --navy: #2d4059;          /* Slate Navy Blue */
+  --navy-dark: #1f2d40;
+  --sage: #5c8374;          /* Sage Green */
+  --coral: #e07a5f;         /* Soft Coral Orange */
+  --gold: #f2cc8f;          /* Golden Yellow */
+  --cream: #faf7f2;         /* Creamy Off-White */
+  --cream-alt: #f2ece1;     /* Slightly deeper warm cream */
+  --card-bg: #ffffff;
+  --text: #25303d;
+  --text-muted: #5a6675;
+  --border: #e3dcd0;
+  --shadow: 0 8px 24px rgba(45, 64, 89, 0.08);
+  --radius: 14px;
+}
+
+body.dark-mode {
+  --cream: #161b22;
+  --cream-alt: #1d242d;
+  --card-bg: #222a35;
+  --text: #f1f5f9;
+  --text-muted: #a8b3c2;
+  --border: #333f4f;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Reset & Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.container {
+  width: 92%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.alt-bg {
+  background-color: var(--cream-alt);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+body.dark-mode .section-header h2 {
+  color: var(--gold);
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+/* ===== Navigation ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+body.dark-mode .brand {
+  color: var(--gold);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--coral);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--coral);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.4rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.theme-btn {
+  background: var(--cream-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--navy-dark);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+body.dark-mode .btn-secondary {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.btn-full {
+  width: 100%;
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  padding: 60px 0;
+  background: linear-gradient(135deg, rgba(242, 204, 143, 0.24), rgba(92, 131, 116, 0.14));
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--gold);
+  color: #25303d;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.hero-text h1 {
+  font-size: 2.4rem;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+body.dark-mode .hero-text h1 {
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--coral);
+  margin-bottom: 14px;
+}
+
+.hero-text p {
+  margin-bottom: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ===== Lab 5 Image Styling ===== */
+.image-container {
+  text-align: center;
+  padding: 14px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.company-image {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.caption {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ===== 5 Guide Sections (Alternating Rows) ===== */
+.guide-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.guide-row.reverse .guide-content {
+  order: 2;
+}
+
+.guide-row.reverse .guide-visual {
+  order: 1;
+}
+
+.step-pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--sage);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.guide-content h3 {
+  font-size: 1.45rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+body.dark-mode .guide-content h3 {
+  color: var(--gold);
+}
+
+.guide-content p {
+  margin-bottom: 12px;
+}
+
+.five-step-list {
+  margin-left: 20px;
+  margin-bottom: 18px;
+}
+
+.five-step-list li {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.final-thoughts {
+  border-left: 4px solid var(--coral);
+  background-color: var(--cream-alt);
+  padding: 14px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 0.96rem;
+}
+
+/* ===== Interactive Tools (Tuition Estimator & Checklist) ===== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.tool-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.tool-card h2 {
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+body.dark-mode .tool-card h2 {
+  color: var(--gold);
+}
+
+.tool-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.estimator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.estimator-form select,
+.estimator-form input[type="range"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--cream);
+  color: var(--text);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.estimate-result {
+  background-color: var(--cream-alt);
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.result-row.total {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+body.dark-mode .result-row.total {
+  color: var(--gold);
+}
+
+.disclaimer {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Checklist Progress */
+.progress-wrapper {
+  margin-bottom: 16px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background-color: var(--cream-alt);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--sage);
+  transition: width 0.25s ease;
+}
+
+#progressText {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.checklist-items {
+  list-style: none;
+  margin-bottom: 18px;
+}
+
+.checklist-items li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist-items label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checklist-items input:checked + span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* ===== Official Sources & Video Section ===== */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.media-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.media-card h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+body.dark-mode .media-card h2 {
+  color: var(--gold);
+}
+
+.official-links {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.official-links li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.official-links a {
+  color: var(--coral);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.official-links a:hover {
+  text-decoration: underline;
+}
+
+.guide-video {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 14px;
+  background: #000;
+}
+
+/* ===== Team Section ===== */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.team-member {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--coral);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.team-member h3 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+}
+
+.team-member p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background-color: var(--navy);
+  color: #ffffff;
+  text-align: center;
+  padding: 28px 0;
+}
+
+.site-footer p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 860px) {
+  .hero-grid,
+  .guide-row,
+  .tools-grid,
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-row.reverse .guide-content,
+  .guide-row.reverse .guide-visual {
+    order: unset;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
